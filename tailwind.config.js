@@ -1,0 +1,47 @@
+/** Design tokens from the approved style guide (Human OS v1). Colours are CSS variables so light and dark share names. */
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        bg: 'var(--bg)',
+        surf: 'var(--surface)',
+        ink: 'var(--text)',
+        muted: 'var(--text-muted)',
+        pri: 'var(--primary)',
+        'pri-down': 'var(--primary-pressed)',
+        'on-pri': 'var(--on-primary)',
+        tint: 'var(--tint)',
+        'pri-text': 'var(--primary-text)',
+        field: 'var(--field)',
+        seg: 'var(--segment)',
+        line: 'var(--line)',
+        toast: 'var(--toast)',
+        'toast-ink': 'var(--toast-text)',
+        'toast-link': 'var(--toast-link)',
+      },
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+      fontSize: {
+        micro: ['11px', { lineHeight: '13px' }],
+        caption: ['13px', { lineHeight: '18px' }],
+        small: ['14px', { lineHeight: '20px' }],
+        section: ['15px', { lineHeight: '20px' }],
+        body: ['16px', { lineHeight: '24px' }],
+        heading: ['17px', { lineHeight: '22px' }],
+        title: ['20px', { lineHeight: '26px' }],
+        question: ['26px', { lineHeight: '32px', letterSpacing: '-0.01em' }],
+        display: ['28px', { lineHeight: '34px', letterSpacing: '-0.01em' }],
+        desk: ['32px', { lineHeight: '38px', letterSpacing: '-0.015em' }],
+      },
+      borderRadius: { seg: '9px', control: '12px', button: '14px', card: '16px', feature: '20px' },
+      spacing: { 18: '18px', touch: '44px' },
+      boxShadow: { raised: '0 1px 2px rgba(0,0,0,0.08)', sheet: '0 -4px 24px rgba(8,10,14,0.18)' },
+      transitionDuration: { fast: '150ms', base: '200ms', sheet: '250ms' },
+      transitionTimingFunction: { soft: 'cubic-bezier(0.2, 0.8, 0.2, 1)' },
+      screens: { tablet: '640px', desk: '1024px' },
+      opacity: { 45: '0.45' },
+    },
+  },
+  plugins: [],
+}

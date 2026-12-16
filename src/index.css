@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Colour tokens: approved v1 values, contrast measured in the style guide. */
+:root,
+:root[data-theme='light'] {
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --text: #14181f;
+  --text-muted: #5a6372;
+  --primary: #2f5bd3;
+  --primary-pressed: #2448b0;
+  --on-primary: #ffffff;
+  --tint: #eaf0fd;
+  --primary-text: #2448b0;
+  --field: #7d8696;
+  --segment: #eceef2;
+  --line: #e3e6eb;
+  --toast: #14181f;
+  --toast-text: #ffffff;
+  --toast-link: #a9c1fa;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #0f1217;
+  --surface: #181c23;
+  --text: #e9ecf1;
+  --text-muted: #a3abb8;
+  --primary: #8eaef7;
+  --primary-pressed: #a9c1fa;
+  --on-primary: #0f1217;
+  --tint: #1c2a47;
+  --primary-text: #a9c1fa;
+  --field: #707a88;
+  --segment: #1e232b;
+  --line: #2a303a;
+  --toast: #e9ecf1;
+  --toast-text: #14181f;
+  --toast-link: #2448b0;
+  color-scheme: dark;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  @apply bg-bg font-sans text-ink antialiased;
+  transition: background-color 200ms linear, color 200ms linear;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+/* Focus ring: 2 px primary, 2 px offset, every interactive element, both themes. */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.sr-only-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* Notched phones and the installed app: keep content clear of the status bar and home indicator. */
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+.safe-b {
+  padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 12px));
+}
+.safe-b-flow {
+  padding-bottom: max(34px, calc(env(safe-area-inset-bottom) + 14px));
+}
